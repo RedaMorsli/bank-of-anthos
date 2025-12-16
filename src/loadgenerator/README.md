@@ -39,3 +39,10 @@ Implemented in Python with Locust.
 
 - [deployments/loadgenerator](/kubernetes-manifests/loadgenerator.yaml)
 - [service/loadgenerator](/kubernetes-manifests/loadgenerator.yaml)
+
+### Docker Container
+
+```
+docker build -t loadgenerator .
+docker run -d --network="host" -e FRONTEND_ADDR=localhost:8088 -e USERS=5 -e LOG_LEVEL=error loadgenerator
+```

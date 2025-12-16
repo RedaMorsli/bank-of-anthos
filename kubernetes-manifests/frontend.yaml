@@ -26,13 +26,37 @@ spec:
     - name: http
       port: 80
       targetPort: 8080
+      nodePort: 30080
   selector:
     app: frontend
     application: bank-of-anthos
     environment: development
     team: frontend
     tier: web
-  type: LoadBalancer
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    application: bank-of-anthos
+    environment: development
+    team: frontend
+    tier: web
+  name: frontend-attack
+spec:
+  ports:
+    - name: http
+      port: 8001
+      targetPort: 8080
+      nodePort: 30001
+  selector:
+    app: frontend
+    application: bank-of-anthos
+    environment: development
+    team: frontend
+    tier: web
+  type: NodePort
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -69,7 +93,7 @@ spec:
             - name: PORT
               value: "8080"
             - name: ENABLE_TRACING
-              value: "true"
+              value: "false"
             - name: SCHEME
               value: http
             - name: LOG_LEVEL
